@@ -1252,11 +1252,11 @@ if (!isSample) {
     showDone('Changes saved on this device');
   }
 
-  /* ---- free vs paid, then claim. Claims are stored as "pending" in Supabase (admin.opd_claims) through two functions;
+  /* ---- free vs paid, then claim. Claims are stored as "pending" in Supabase (table "claims", project medcortico-opd) through two functions;
      this key is the public browser key and can do nothing else with that table. ---- */
   const api = async (fn, body) => {
-    const res = await fetch('https://ebwocewglmykyuhoxojy.supabase.co/rest/v1/rpc/' + fn, { method: 'POST', signal: AbortSignal.timeout(20000),
-      headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_9R5fuQQ-9LqiGjeNJER02Q_cBT9nhPc' }, body: JSON.stringify(body) });
+    const res = await fetch('https://kfotoccvtqxltfiyerzs.supabase.co/rest/v1/rpc/' + fn, { method: 'POST', signal: AbortSignal.timeout(20000),
+      headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_SNMbqKkXWNNVEzNdqzxyOg_eVH99APT' }, body: JSON.stringify(body) });
     if (!res.ok) throw new Error(fn + ' ' + res.status);
     return res.json();
   };
