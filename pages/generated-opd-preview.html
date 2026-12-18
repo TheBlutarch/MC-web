@@ -327,21 +327,56 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 .sheet .plain{min-height:46px;border:1.5px dashed #c3ccd8;border-radius:12px;background:none;font-weight:700;color:#1f5fd0;width:100%}
 .sheet .plain.del{border:0;color:#c0262d;width:auto;justify-self:start;padding:0 4px}
 .sheet[data-mode=online] .m-off,.sheet[data-mode=offline] .m-on{display:none}
-#pub:not([data-step=compare]) .s-compare,#pub:not([data-step=form]) :is(.s-form,footer,.back),#pub:not([data-step=ok]) .s-ok{display:none}
+#pub:not([data-step=compare]) :is(.s-compare,.cta2),#pub:not([data-step=form]) :is(.s-form,footer,.back),#pub:not([data-step=ok]) .s-ok{display:none}
 #pub[data-plan=free] .p-paid,#pub[data-plan=paid] .p-free{display:none}
 #pub h3{flex:1}
 .sheet .back{font-size:1.1rem}
-.s-compare{display:grid;gap:14px;padding-top:16px}
+#pub{--pro:#1746b8}
+.duo{position:relative;display:grid;grid-template-columns:4fr 5fr;gap:10px;padding-top:16px}
+.way{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:14px;border-radius:18px;border:2px dashed #b9c4d2;background:#fff;min-width:0}
+.way.pro{border:0;background:linear-gradient(150deg,#1f5fd0,#12368f);color:#fff;box-shadow:0 12px 28px #1746b840}
+.way .tag{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef1f5;color:#45566a}
+.way.pro .tag{background:#ffffff26;color:#fff}
+.way .amt{font-size:2.7rem;font-weight:800;letter-spacing:-.05em;line-height:1.05;margin:8px 0 4px;white-space:nowrap}
+.way .amt i{font-style:normal;font-size:.78rem;font-weight:600;letter-spacing:0;opacity:.85}
+.way .amt i:first-child{display:block;line-height:1;margin-bottom:1px}
+.way:not(.pro) .amt{margin-top:21px}
+.way b{font-size:.98rem;line-height:1.25}
+.way small{font-size:.82rem;line-height:1.35;opacity:.8}
+.duo .or{position:absolute;left:calc((100% - 10px)*4/9 + 5px);top:calc(50% + 8px);transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#12263a;display:grid;place-items:center;font-size:.8rem;font-weight:700;box-shadow:0 2px 10px #0b142433;z-index:1}
+.sheet .lead{font:700 1.05rem/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:-.01em;text-transform:none;margin:22px 0 10px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ft{background:#f3f7ff;border-radius:16px;padding:10px;min-width:0}
+.ft.wide{grid-column:1/-1}
+.ft>b{display:block;font-size:.92rem;line-height:1.25;margin-top:9px}
+.ft>small{display:block;color:#5d6d80;font-size:.8rem;line-height:1.35}
+.vis{height:74px;border-radius:11px;background:#fff;border:1px solid #dbe5f6;overflow:hidden;font-size:.75rem;font-weight:700;position:relative}
+.vis.bar{height:42px;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:.98rem}
+.vis.bar i{color:#0b8a43;font-size:.8rem}.vis.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vis.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+.vis.slots span{display:grid;place-items:center;border-radius:7px;border:1px solid #cfdcf2;color:#1f5fd0}
+.vis.slots .on{background:#1f5fd0;border-color:#1f5fd0;color:#fff}.vis.slots .off{color:#a5b1c0;text-decoration:line-through;border-color:#e6ebf1}
+.vis.vid{background:#12263a;border:0}
+.vis.vid .me{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);width:40px;height:40px;border-radius:50%;background:#5b8def;color:#fff;display:grid;place-items:center;font-size:.9rem}
+.vis.vid .pt{position:absolute;right:7px;top:7px;width:28px;height:34px;border-radius:7px;background:#37506b;color:#fff;display:grid;place-items:center;font-size:.65rem}
+.vis.vid i{position:absolute;left:8px;bottom:8px;width:22px;height:22px;border-radius:50%;background:#25d366;color:#06301a;display:grid;place-items:center;font-size:.6rem}
+.vis.que{display:grid;align-content:center;gap:6px;padding:0 8px}
+.vis.que span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.vis.que i{font-style:normal;width:18px;height:18px;border-radius:5px;background:#eef3fb;color:#1f5fd0;display:grid;place-items:center;font-size:.65rem;flex:none}
+.vis.que em{font-style:normal;margin-left:auto;font-size:.65rem;border-radius:999px;padding:2px 7px;background:#dcf8e6;color:#0b6b34}
+.vis.que span+span em{background:#fff1d6;color:#8a5200}
+.vis.rx{padding:8px 10px}
+.vis.rx b{font-size:1.15rem;line-height:1;color:#1f5fd0;position:absolute}
+.vis.rx span{display:block;height:5px;border-radius:3px;background:#dbe5f6;margin:3px 0 6px 26px}.vis.rx span:nth-of-type(2){width:50%}.vis.rx span:nth-of-type(3){width:62%}
+.vis.rx em{position:absolute;right:10px;bottom:6px;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;font-weight:600;color:#5d6d80}
+.cta2{flex:none;display:grid;grid-template-columns:4fr 5fr;gap:10px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e6ebf1;background:#fff}
+.cta2 button{min-height:56px;border-radius:14px;border:2px solid #12263a;background:#fff;color:#12263a;line-height:1.2;padding:6px 8px}
+.cta2 .pro{border-color:#1f5fd0;background:#1f5fd0;color:#fff}
+.cta2 b{display:block;font-size:.98rem}.cta2 small{font-size:.84rem;font-weight:600;opacity:.85}
+@media(max-width:350px){.way .amt{font-size:2.2rem}}
 .offer{border:1.5px solid #d6dde6;border-radius:18px;padding:16px}
 .offer.pro{border:2px solid #1f5fd0;background:#f5f8ff}
 .offer .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1.05rem}
-.offer em,.pick em{font-style:normal;font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 11px;background:#dcf8e6;color:#0b6b34;white-space:nowrap}
-.offer.pro em,.pick.pro em{background:#1f5fd0;color:#fff}
-.offer .url{margin:6px 0 10px;color:#5d6d80;overflow-wrap:anywhere;line-height:1.35}
-.offer .url b{color:#12263a}
-.offer ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;font-size:.94rem}
-.offer li{display:flex;gap:9px}
-.offer li:before{content:'✓';font-weight:800;color:#0b8a43}
 .sheet .act{width:100%;min-height:48px;border-radius:13px;font-weight:700;border:1.5px solid #c3ccd8;background:#fff;color:#12263a}
 .sheet .pro .act{border:0;background:#1f5fd0;color:#fff}
 .offer .act+.fine{margin-top:10px}
@@ -357,10 +392,11 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 .s-ok h3{overflow-wrap:anywhere}.s-ok p{margin:0;color:#5d6d80}
 .s-ok .offer{text-align:left;margin-top:10px;display:grid;gap:12px}
 .okic{width:60px;height:60px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#dcf8e6;color:#0b6b34;font-size:1.5rem}
-.pick{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1.5px solid #d6dde6;border-radius:14px;background:#fff;padding:11px 13px;margin-bottom:8px;min-height:58px}
-.pick.pro{border-color:#1f5fd0;background:#f5f8ff}
-.pick span{min-width:0}.pick small{display:block;color:#5d6d80;font-size:.8rem;font-weight:600}
-.pick b{display:block;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}
+.pick{width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:2px dashed #b9c4d2;border-radius:16px;background:#fff;color:#12263a;padding:11px 14px;margin-bottom:8px;min-height:70px}
+.pick.pro{border:0;background:linear-gradient(150deg,#1f5fd0,#12368f);color:#fff}
+.pick .amt{flex:none;width:76px;font-size:1.9rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.pick .amt i{display:block;font-style:normal;font-size:.7rem;font-weight:600;letter-spacing:0;opacity:.85;line-height:1.3}
+.pick .tx{flex:1;min-width:0}.pick b{display:block;font-size:.97rem;line-height:1.25}.pick small{display:block;font-size:.8rem;line-height:1.35;opacity:.82;overflow-wrap:anywhere}
 .slug{display:flex;align-items:center;border:1.5px solid #d6dde6;border-radius:12px;overflow:hidden;font-size:16px}
 .slug:focus-within{outline:3px solid #1f5fd033;border-color:#1f5fd0}
 .slug span{padding-left:13px;color:#5d6d80;font-weight:500}
@@ -418,8 +454,8 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 <footer class="foot"><div class="wrap"><span id="foot-l"></span><span>Online OPD by MedCortico · preview</span></div></footer>
 
 <div class="tour" id="done" role="status"><div class="ti"><i class="fa-solid fa-check"></i></div><h4 id="done-t"></h4>
-  <button class="pick" type="button" data-open="free"><span><small>Free</small><b id="done-slug"></b></span><em>Claim</em></button>
-  <button class="pick pro" type="button" data-open="compare"><span><small>From ₹299/month</small><b>Your own domain + full online OPD</b></span><em>See</em></button>
+  <button class="pick" type="button" data-open="free"><span class="amt">₹0</span><span class="tx"><b>Claim free page</b><small id="done-slug"></small></span><i class="fa-solid fa-chevron-right"></i></button>
+  <button class="pick pro" type="button" data-open="compare"><span class="amt"><i>from</i>₹299<i>/month</i></span><span class="tx"><b>Full online OPD</b><small>Booking, video, your own domain</small></span><i class="fa-solid fa-chevron-right"></i></button>
   <div class="row"><button class="skip" type="button" id="done-edit">Keep editing</button><button class="skip" type="button" id="done-x">Not now</button></div>
 </div>
 
@@ -433,19 +469,20 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
   <header><button class="x back" type="button" id="pub-back" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button><h3 id="pub-h"></h3><button class="x" type="button" data-x aria-label="Close">×</button></header>
   <div class="bd">
     <div class="s-compare">
-      <section class="offer">
-        <div class="top"><b>Free page</b><em>₹0</em></div>
-        <p class="url">medcortico.com/<b id="cmp-slug"></b></p>
-        <ul><li>Your profile, fees and timings</li><li>Call and WhatsApp buttons</li></ul>
-        <button type="button" class="act" data-open="free">Claim free link</button>
-      </section>
-      <section class="offer pro">
-        <div class="top"><b>Complete online OPD</b><em>From ₹299/month</em></div>
-        <p class="url"><b id="cmp-dom"></b> <small>subject to availability</small></p>
-        <ul><li>Your own custom domain</li><li>Appointment booking system</li><li>Teleconsultation portal</li><li>Reception portal</li><li>Digital prescriptions</li></ul>
-        <button type="button" class="act" data-open="paid">Get my online OPD</button>
-        <p class="fine">Plans start at ₹299/month. Features depend on the plan you pick.</p>
-      </section>
+      <div class="duo">
+        <button type="button" class="way" data-open="free"><span class="tag">Free page</span><span class="amt">₹0</span><b>Just your page</b><small>Patients call or WhatsApp you</small></button>
+        <span class="or" aria-hidden="true">or</span>
+        <button type="button" class="way pro" data-open="paid"><span class="tag">Full online OPD</span><span class="amt"><i>from</i>₹299<i>/month</i></span><b>Your whole OPD, online</b><small>Patients book and see you online</small></button>
+      </div>
+      <h4 class="lead">See what the full online OPD adds</h4>
+      <div class="feats">
+        <div class="ft wide"><div class="vis bar" aria-hidden="true"><i class="fa-solid fa-lock"></i><span id="cmp-dom"></span></div><b>Your own domain</b><small>Subject to availability</small></div>
+        <div class="ft"><div class="vis slots" aria-hidden="true"><span>5:00</span><span class="on">5:30 ✓</span><span>6:00</span><span class="off">6:30</span></div><b>Appointment booking</b><small>Patients pick their own slot</small></div>
+        <div class="ft"><div class="vis vid" aria-hidden="true"><span class="me" id="cmp-av"></span><span class="pt">RK</span><i class="fa-solid fa-video"></i></div><b>Teleconsultation</b><small>See patients on video</small></div>
+        <div class="ft"><div class="vis que" aria-hidden="true"><span><i>1</i>Riya K.<em>In</em></span><span><i>2</i>Arjun S.<em>Next</em></span></div><b>Reception portal</b><small>Your front desk on one screen</small></div>
+        <div class="ft"><div class="vis rx" aria-hidden="true"><b>℞</b><span></span><span></span><span></span><em id="cmp-sign"></em></div><b>Digital prescriptions</b><small>Typed, clear, easy to share</small></div>
+      </div>
+      <p class="fine">Plans start at ₹299/month. Features depend on the plan you pick.</p>
     </div>
     <div class="s-form in">
       <div class="p-free"><label class="f">Your link<div class="slug"><span>medcortico.com/</span><input id="pub-slug" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="pub-st"></div></label>
@@ -461,9 +498,10 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
       <div class="okic"><i class="fa-solid fa-check"></i></div>
       <h3 id="ok-t"></h3><p id="ok-p"></p>
       <a class="go" id="pub-go" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Speed it up on WhatsApp</a>
-      <section class="offer pro p-free"><div class="top"><b>Want patients to book online?</b></div><p class="fine">Booking, video consults and your own domain. Plans from ₹299/month.</p><button type="button" class="act" data-open="paid">Get my online OPD</button></section>
+      <section class="offer pro p-free"><div class="top"><b>Want patients to book online?</b></div><p class="fine">Booking, video consults and your own domain. Plans from ₹299/month.</p><button type="button" class="act" data-open="paid">Claim this &amp; get in touch</button></section>
     </div>
   </div>
+  <div class="cta2"><button type="button" data-open="free"><b>Claim free link</b><small>₹0</small></button><button type="button" class="pro" data-open="paid"><b>Claim full OPD</b><small>from ₹299/month</small></button></div>
   <footer><button type="submit" id="pub-send"></button></footer>
 </form></dialog>
 
@@ -1250,14 +1288,14 @@ if (!isSample) {
   };
   const step = (to) => {
     pub.dataset.step = to; pub.querySelector('.bd').scrollTop = 0; $('pub-err').textContent = '';
-    $('pub-h').textContent = to === 'compare' ? 'Go live' : to === 'ok' ? 'You’re in' : plan === 'free' ? 'Claim your free link' : 'Get your online OPD';
+    $('pub-h').textContent = to === 'compare' ? '2 ways to go live' : to === 'ok' ? 'You’re in' : plan === 'free' ? 'Claim your free link' : 'Claim your online OPD';
   };
   const openPub = (to) => {
     ['tour', 'done'].forEach(x => $(x).classList.remove('on'));
-    $('cmp-slug').textContent = slugNow(); $('cmp-dom').textContent = $('pub-dom').value;
+    $('cmp-dom').textContent = $('pub-dom').value; $('cmp-av').textContent = initials(lead.name); $('cmp-sign').textContent = lead.name;
     if (!pub.open) { cameFrom = to === 'compare' ? 'compare' : 'close'; pub.showModal(); }
     if (to === 'compare') return step('compare');
-    plan = pub.dataset.plan = to; send.textContent = plan === 'free' ? 'Claim my free link' : 'Get my online OPD'; send.disabled = false;
+    plan = pub.dataset.plan = to; send.textContent = plan === 'free' ? 'Claim my free link' : 'Claim & get in touch'; send.disabled = false;
     step('form'); if (plan === 'free') checkLink();
   };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openPub(b.dataset.open); });
