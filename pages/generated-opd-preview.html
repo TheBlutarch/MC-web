@@ -371,6 +371,7 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 .perks li{display:flex;align-items:center;gap:8px}
 .perks i{flex:none;width:28px;height:28px;border-radius:8px;background:#ffffff24;display:grid;place-items:center;font-size:.75rem}
 .way .url{margin:0 0 14px;font-weight:700;overflow-wrap:anywhere}
+.way .act small{display:block;font-size:.86rem;font-weight:600;opacity:.85}
 .way .act+.fine{margin-top:9px}
 .nx{flex:none;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e6ebf1}
 .nx button{width:100%;min-height:54px;border:0;border-radius:14px;background:#12263a;color:#fff;font-weight:700}
@@ -505,7 +506,6 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
       </section>
       <section class="way pro p2">
         <div class="wh"><h4>Unleash the full power of your NMC-compliant online OPD</h4><span class="amt"><i>from</i>₹299<i>/month</i></span></div>
-        <ul class="perks"><li><i class="fa-solid fa-video"></i>Teleconsultation portal</li><li><i class="fa-solid fa-indian-rupee-sign"></i>Online payments</li><li><i class="fa-solid fa-file-prescription"></i>Digital prescriptions</li><li><i class="fa-solid fa-globe"></i>Your own domain</li></ul>
         <div class="slug"><input id="pub-dom" aria-label="Your own domain" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="60" aria-describedby="dom-st"><button type="button" id="dom-chk">Check</button></div>
         <p class="st" id="dom-st" role="status"></p><div class="ideas" id="dom-ideas"></div>
         <div class="story" id="story">
@@ -524,7 +524,7 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
         <div class="wh"><h4>Full online OPD</h4><span class="amt"><i>from</i>₹299<i>/month</i></span></div>
         <p class="url" id="pk-dom"></p>
         <ul class="perks"><li><i class="fa-solid fa-video"></i>Teleconsultation portal</li><li><i class="fa-solid fa-indian-rupee-sign"></i>Online payments</li><li><i class="fa-solid fa-file-prescription"></i>Digital prescriptions</li><li><i class="fa-solid fa-calendar-check"></i>Appointment booking</li></ul>
-        <button type="button" class="act" data-open="paid">Claim free domain &amp; set up full OPD</button>
+        <button type="button" class="act" data-open="paid">Claim free domain right now<small>and learn more about online OPD</small></button>
         <p class="fine">Domain included with your plan, subject to availability. Plans start at ₹299/month. Features depend on the plan you pick.</p>
       </section>
     </div>
@@ -1432,21 +1432,22 @@ if (!isSample && !LIVE) {
     nav();
   };
   /* Way 1, then way 2, then the claim buttons. No claim button exists on screen before part 3. */
-  let part = 1, seen = false;
+  let part = 1, seen = false;   // seen = has watched the whole story once, remembered on this device
+  try { seen = localStorage.getItem('opd-story-seen') === '1'; } catch (e) {}
   const nav = () => {
     const b = $('nx');
-    b.textContent = part === 1 ? 'Now see way 2' : story[scene][5];
+    b.textContent = part === 1 ? 'Now see way 2' : seen ? 'Next' : story[scene][5];
     b.disabled = part === 1 && linkState === 'no';
   };
   const showPart = (n) => {
-    part = n; pub.dataset.part = n; seen = seen || n === 3;
+    part = n; pub.dataset.part = n; if (n === 3 && !seen) { seen = true; try { localStorage.setItem('opd-story-seen', '1'); } catch (e) {} }
     $('pk-slug').textContent = 'medcortico.com/' + slugNow(); $('pk-dom').textContent = domNow();
     step('compare');
-    if (n === 2) showScene(0); else nav();
+    if (n === 2) showScene(seen ? story.length - 1 : scene); else nav();   // half-way through: carry on from there
   };
   $('nx').onclick = () => {
     if (part === 1) return showPart(2);
-    if (scene < story.length - 1) { showScene(scene + 1); return $('story').scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+    if (!seen && scene < story.length - 1) { showScene(scene + 1); return $('story').scrollIntoView({ block: 'end', behavior: 'smooth' }); }
     showPart(3);
   };
   const step = (to) => {
