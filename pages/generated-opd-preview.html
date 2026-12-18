@@ -37,7 +37,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:var(--hw);letter-spacing:var(
 .pbar a.pb.go{background:#25d366;border-color:#25d366;color:#06301a}
 
 /* ---------- Site nav ---------- */
-.nav{position:sticky;top:44px;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:var(--barh,44px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:72px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;min-width:0}
 .mono{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:calc(var(--r)*.55);background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font:700 15px/1 var(--display);letter-spacing:0;position:relative}
@@ -176,6 +176,10 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 .post p{margin:0;color:var(--muted);font-size:.9rem}
 .post .meta{margin-top:auto;font-size:.8rem;color:var(--muted);display:flex;gap:12px}
 .ig{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+.ig>*,.tiles>*{min-width:0}
+.tiles .tile{overflow-wrap:anywhere}
+@media(max-width:760px){.tiles .tile{padding:10px;font-size:.8rem}.tiles .tile small{font-size:.6rem}}
+.hero h1,.h2,.h3,h3{overflow-wrap:break-word}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tile{aspect-ratio:9/14;border-radius:calc(var(--r)*.7);background:linear-gradient(170deg,color-mix(in srgb,var(--p) 80%,#000),var(--p2));color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font:var(--hw) .98rem/1.15 var(--display);letter-spacing:var(--track);position:relative}
 .tile:nth-child(2){background:linear-gradient(170deg,var(--ink),color-mix(in srgb,var(--p) 70%,var(--ink)))}
@@ -266,20 +270,7 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 .nmc{padding:18px 20px;border-radius:calc(var(--r)*.6);background:#f3faf8;border-left:4px solid #16937c;font-size:.92rem;color:#305e5b;margin:24px 0}
 .strike{color:#c43d3d;text-decoration:line-through}
 
-/* ---------- Personalisation drawer + tour ---------- */
-.drawer{position:fixed;inset:0;z-index:90;display:none}
-.drawer.on{display:block}
-.drawer .scrim{position:absolute;inset:0;background:#0b1424a0;backdrop-filter:blur(3px)}
-.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;color:#12263a;padding:26px;overflow:auto;font-family:'DM Sans',system-ui,sans-serif;animation:slide .3s ease}
-@keyframes slide{from{transform:translateX(40px);opacity:0}}
-.drawer h3{font:700 1.5rem/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:-.02em;text-transform:none;margin:0 0 6px}
-.drawer p.s{color:#5d6d80;margin:0 0 20px;font-size:.92rem}
-.pitem{display:flex;gap:13px;padding:14px 0;border-top:1px solid #e6ebf1}
-.pitem i{width:34px;height:34px;flex:none;border-radius:10px;background:#eef3fb;color:#1f5fd0;display:grid;place-items:center}
-.pitem b{display:block;font-size:.95rem}
-.pitem small{color:#5d6d80;font-size:.85rem;line-height:1.45;display:block}
-.swatches{display:flex;gap:6px;margin-top:6px}
-.swatches span{width:22px;height:22px;border-radius:6px;border:1px solid #0001}
+/* ---------- Tour ---------- */
 .x{float:right;border:0;background:#f1f4f8;width:34px;height:34px;border-radius:50%;font-size:1.1rem}
 .tour{position:fixed;right:20px;bottom:20px;z-index:80;width:min(400px,calc(100% - 40px));background:#fff;color:#12263a;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px #0b142455,0 0 0 1px #e3e8ef;display:none;font-family:'DM Sans',system-ui,sans-serif;animation:fade .35s ease}
 .tour.on{display:block}
@@ -292,9 +283,71 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 .tour .dots i.on{background:var(--p);width:18px;border-radius:4px}
 .tour .skip{border:0;background:none;color:#8090a2;font-size:.85rem}
 .tour .btn{font-family:'DM Sans',system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.tour .btn.wa{width:100%;justify-content:center;background:#25d366;color:#06301a;box-shadow:none;min-height:50px;margin-bottom:6px}
+.tour .btn.own{width:100%;justify-content:center;background:#eef3fb;color:#1f5fd0;box-shadow:none;min-height:46px;margin-bottom:4px}
+.tour p b{color:#12263a;overflow-wrap:anywhere}
+.tour .skip{min-height:44px;padding:0 6px}
 .tap{position:relative;animation:tap 1.6s ease-in-out infinite}
 .tap:after{content:'Tap here';position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#0d1726;color:#fff;font:700 .75rem/1 'DM Sans',sans-serif;padding:7px 10px;border-radius:8px;white-space:nowrap;text-transform:none;letter-spacing:0}
 @keyframes tap{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--p) 25%,transparent)}}
+
+/* ---------- Editor + publish sheets (full screen on phones, side panel on desktop) ---------- */
+.sheet{position:fixed;inset:0 0 0 auto;margin:0;width:100%;max-width:100%;height:100dvh;max-height:none;border:0;padding:0;background:#fff;color:#12263a;font:400 16px/1.5 'DM Sans',system-ui,sans-serif;overflow:hidden}
+.sheet::backdrop{background:#0b1424a0}
+.sheet form{display:flex;flex-direction:column;height:100%}
+.sheet header,.sheet footer{flex:none;display:flex;align-items:center;gap:10px;padding:12px 18px;background:#fff}
+.sheet header{justify-content:space-between;border-bottom:1px solid #e6ebf1}
+.sheet footer{border-top:1px solid #e6ebf1;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.sheet h3{font:700 1.25rem/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:-.02em;text-transform:none}
+.sheet .x{width:44px;height:44px;float:none;font-size:1.7rem;line-height:1;flex:none}
+.sheet .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 24px}
+.sheet footer button,.sheet .go{flex:1;min-height:50px;border:0;border-radius:14px;background:#1f5fd0;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px}
+.sheet details{border-bottom:1px solid #e6ebf1}
+.sheet summary{display:flex;align-items:center;gap:12px;min-height:58px;font-weight:700;cursor:pointer;list-style:none}
+.sheet summary::-webkit-details-marker{display:none}
+.sheet summary>i:first-child{width:34px;height:34px;flex:none;border-radius:10px;background:#eef3fb;color:#1f5fd0;display:grid;place-items:center;font-size:.9rem}
+.sheet summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet summary .chev{color:#8090a2;transition:transform .2s}
+.sheet details[open] .chev{transform:rotate(180deg)}
+.sheet .in{display:grid;gap:14px;padding:2px 0 20px}
+.sheet label.f{display:grid;gap:5px;font-weight:600;font-size:.88rem;min-width:0}
+.sheet label.f small{color:#5d6d80;font-weight:500}
+.sheet .f input,.sheet .f textarea{width:100%;font:500 16px/1.4 'DM Sans',system-ui,sans-serif;color:inherit;border:1.5px solid #d6dde6;border-radius:12px;padding:12px 13px;background:#fff}
+.sheet .f textarea{resize:vertical}
+.sheet .f input:focus,.sheet .f textarea:focus{outline:3px solid #1f5fd033;border-color:#1f5fd0}
+.sheet .two{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.sheet .looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.sheet .looks label,.sheet .modes label{cursor:pointer;position:relative;display:block}
+.sheet .looks input,.sheet .modes input{position:absolute;opacity:0;inset:0}
+.sheet .looks span{display:grid;place-items:center;height:64px;border-radius:14px;border:1.5px solid #d6dde6;font-size:1.5rem;position:relative;overflow:hidden}
+.sheet .looks span:after{content:'';position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--a) 60%,var(--b) 60%)}
+.sheet .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sheet .modes span{display:grid;place-items:center;min-height:48px;border-radius:12px;border:1.5px solid #d6dde6;font-weight:600;font-size:.92rem}
+.sheet .modes input:checked+span{background:#eef3fb;border-color:#1f5fd0;color:#1f5fd0}
+.sheet .looks input:checked+span{outline:3px solid #1f5fd0;outline-offset:2px}
+.sheet :is(.looks,.modes) input:focus-visible+span{box-shadow:0 0 0 5px #1f5fd055}
+.sheet .plain{min-height:46px;border:1.5px dashed #c3ccd8;border-radius:12px;background:none;font-weight:700;color:#1f5fd0;width:100%}
+.sheet .plain.del{border:0;color:#c0262d;width:auto;justify-self:start;padding:0 4px}
+.sheet[data-mode=online] .m-off,.sheet[data-mode=offline] .m-on{display:none}
+.sheet .plans{display:flex;flex-direction:column;gap:12px;padding-top:18px}
+.plan{position:relative;display:block;cursor:pointer}
+.plan input{position:absolute;opacity:0;inset:0}
+.plan>span{display:block;border:1.5px solid #d6dde6;border-radius:16px;padding:15px 16px}
+.plan b{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.plan em{font-style:normal;font-size:.8rem;border-radius:999px;padding:3px 10px;background:#eef3fb;color:#1f5fd0;white-space:nowrap}
+.plan input[value=free]+span em{background:#dcf8e6;color:#0b6b34}
+.plan small{color:#5d6d80;overflow-wrap:anywhere}
+.plan input:checked+span{border-color:#1f5fd0;box-shadow:inset 0 0 0 1px #1f5fd0}
+.plan input:focus-visible+span{box-shadow:0 0 0 4px #1f5fd055}
+.plans:has([value=free]:checked) .p-dom,.plans:has([value=domain]:checked) .p-free{display:none}
+.plans .f{margin-top:8px}
+.slug{display:flex;align-items:center;border:1.5px solid #d6dde6;border-radius:12px;overflow:hidden;font-size:16px}
+.slug:focus-within{outline:3px solid #1f5fd033;border-color:#1f5fd0}
+.slug span{padding-left:13px;color:#5d6d80;font-weight:500}
+.sheet .slug input{border:0;outline:0;padding-left:1px;min-width:0;font-weight:700}
+.fine{margin:0;color:#5d6d80;font-size:.88rem}
+.sheet .go{background:#25d366;color:#06301a;width:100%}
+@media(min-width:761px){.sheet{width:460px;box-shadow:-20px 0 60px #0b142433}}
 
 @media(max-width:900px){
   .hero-grid,body[data-layout=editorial] .hero-grid{grid-template-columns:1fr}
@@ -311,7 +364,7 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
   .nav .wrap>.btn{display:none}
   .fields{grid-template-columns:1fr}
   .pbar .hide-m,.pbar .sp{display:none}
-  .pbar #pbar-txt{flex:1 0 calc(100% - 90px);width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pbar #pbar-txt{flex:1 0 calc(100% - 40px);width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 </style>
 </head>
@@ -321,9 +374,9 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
   <span class="dot"></span>
   <span id="pbar-txt"><b>Preview</b> · built from your answers</span>
   <span class="sp"></span>
-  <button type="button" id="open-drawer"><i class="fa-solid fa-wand-magic-sparkles"></i> <span class="hide-m">What’s personalised</span></button>
+  <button type="button" id="open-edit" hidden><i class="fa-solid fa-pen"></i> <span>Edit</span></button>
   <button type="button" id="copy-link" hidden><i class="fa-solid fa-link"></i> <span aria-live="polite">Copy link</span></button>
-  <a class="pb go" id="pbar-cta" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>Make changes / publish</span></a>
+  <a class="pb go" id="pbar-cta" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> <span>Go live free</span></a>
 </div></div>
 
 <header class="nav" id="nav"><div class="wrap">
@@ -344,12 +397,29 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
 
 <footer class="foot"><div class="wrap"><span id="foot-l"></span><span>Online OPD by MedCortico · preview</span></div></footer>
 
-<div class="drawer" id="drawer"><div class="scrim" data-close></div><div class="panel">
-  <button class="x" data-close aria-label="Close">×</button>
-  <h3>Built from your answers</h3>
-  <p class="s">Every part of this page comes from what you told us. Change an answer and the page changes too.</p>
-  <div id="pitems"></div>
-</div></div>
+<div class="tour" id="done" role="status"><div class="ti"><i class="fa-solid fa-check"></i></div><h4 id="done-t"></h4><p>Host it free at <b id="done-slug"></b> or on your own domain.</p>
+  <a class="btn wa" id="done-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Host it free</a>
+  <button class="btn own" id="done-own" type="button">Use my own domain</button>
+  <div class="row"><button class="skip" type="button" id="done-edit">Keep editing</button><button class="skip" type="button" id="done-x">Not now</button></div>
+</div>
+
+<dialog class="sheet" id="ed" aria-labelledby="ed-h"><form novalidate>
+  <header><h3 id="ed-h">Edit your OPD</h3><button class="x" type="button" data-x aria-label="Close">×</button></header>
+  <div class="bd" id="ed-bd"></div>
+  <footer><button type="submit">Save changes</button></footer>
+</form></dialog>
+
+<dialog class="sheet" id="pub" aria-labelledby="pub-h"><form>
+  <header><h3 id="pub-h">Claim your link</h3><button class="x" type="button" data-x aria-label="Close">×</button></header>
+  <div class="bd plans">
+    <label class="plan"><input type="radio" name="plan" value="free" checked><span><b>MedCortico link <em>Free</em></b><small id="pub-eg"></small></span></label>
+    <label class="plan"><input type="radio" name="plan" value="domain"><span><b>Your own domain <em>From ₹299/month</em></b><small>e.g. drmeera.com</small></span></label>
+    <label class="f p-free">Your link<div class="slug"><span>medcortico.com/</span><input id="pub-slug" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40"></div></label>
+    <label class="f p-dom">Domain you’d like <small>Optional</small><input id="pub-dom" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="60" placeholder="e.g. drmeera.com"></label>
+    <p class="fine">We’ll confirm it’s available on WhatsApp, then set it up.</p>
+  </div>
+  <footer><a class="go" id="pub-go" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span></span></a></footer>
+</form></dialog>
 
 <div class="tour" id="tour"><div class="ti" id="t-ico"></div><h4 id="t-title"></h4><p id="t-text"></p>
   <div class="row"><div class="dots" id="t-dots"></div><div style="display:flex;gap:10px;align-items:center"><button class="skip" id="t-skip" type="button">Skip</button><button class="btn sm" id="t-next" type="button"></button></div></div>
@@ -361,7 +431,7 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
    1. DATA
    ===================================================================== */
 const MC_WA = '918527183292';
-const wa = (t) => 'https://wa.me/' + MC_WA + '?text=' + encodeURIComponent(t);
+const wa = (t) => 'https://wa.me/' + MC_WA + '?text=' + encodeURIComponent(t + (linkData ? '\n\n*My design:* ' + shareUrl() : ''));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean = (s) => { s = String(s ?? '').trim(); return /^(na|n\/a|no|none|nil|-|later)$/i.test(s) ? '' : s; };
 
@@ -377,16 +447,19 @@ const SAMPLE = {
    <data> is a list of values in LINK_KEYS order. Only ever add keys at the END, or links already sent will break.
    Email is left out on purpose: anyone holding the link can read what is in it. */
 const LINK_KEYS = ['practiceName', 'contactName', 'contactPhone', 'socialContent', 'instagram', 'googleProfile', 'appointmentType', 'doctorCount', 'extraInfo',
-  ...[1, 2, 3, 4, 5].flatMap(i => ['doctorName', 'specialization', 'onlineRate', 'onlineSchedule', 'offlineRate', 'offlineSchedule', 'consultationInfo'].map(k => k + i))];
+  ...[1, 2, 3, 4, 5].flatMap(i => ['doctorName', 'specialization', 'onlineRate', 'onlineSchedule', 'offlineRate', 'offlineSchedule', 'consultationInfo'].map(k => k + i)),
+  'look', 'headline', 'intro', 'services'];
 const packLink = (o) => {
-  const v = LINK_KEYS.map(k => String(o[k] ?? '').trim());
+  const v = LINK_KEYS.map(k => String(o[k] ?? '').replace(/\t/g, ' ').trim());
+  if (v[0] && o.doctorName1) v[1] = '';   // contactName is only a fallback for these two
   while (v.length && !v[v.length - 1]) v.pop();
-  return btoa(Array.from(new TextEncoder().encode(JSON.stringify(v)), b => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return btoa(Array.from(new TextEncoder().encode(v.join('\t')), b => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
 const unpackLink = (t) => {
   try {
-    const v = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
-    return Array.isArray(v) ? Object.fromEntries(LINK_KEYS.map((k, i) => [k, String(v[i] ?? '')])) : null;
+    const txt = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+    const v = txt.startsWith('["') ? JSON.parse(txt) : txt.split('\t');   // '["' = first links sent out, kept working
+    return v.length > 1 ? Object.fromEntries(LINK_KEYS.map((k, i) => [k, String(v[i] ?? '')])) : null;
   } catch (e) { return null; }
 };
 const readHash = () => { const h = location.hash.slice(1), i = h.lastIndexOf('.'); return i < 0 ? { page: h, data: '' } : { page: h.slice(i + 1), data: h.slice(0, i) }; };
@@ -400,6 +473,7 @@ const isSample = !raw.practiceName && !raw.doctorName1 && !raw.contactName;
 const D = isSample ? SAMPLE : raw;
 const linkData = isSample ? '' : packLink(raw);
 const pageHash = (page) => '#' + (linkData ? linkData + '.' : '') + page;
+const shareUrl = () => location.href.split('#')[0] + pageHash('home');
 
 const clinic = clean(D.practiceName) || clean(D.contactName) || 'Your Clinic';
 const phone = String(D.contactPhone || '').replace(/\D/g, '');
@@ -570,7 +644,11 @@ const T = {
 const order = ['dental','pedia','gyn','derma','cardio','ortho','mind','eye','ent','gastro','endo','ayush','diet'];
 const firstSpec = specs[0] || '';
 let tKey = order.find(k => T[k].re.test(firstSpec)) || order.find(k => specs.some(s => T[k].re.test(s))) || 'general';
-const th = T[tKey];
+const th = { ...T[tKey] };
+if (Object.hasOwn(T, D.look || '')) ['p','p2','ink','bg','display','body','gf','hw','r','track','ht','layout','motif'].forEach(k => { th[k] = T[D.look][k]; });
+const autoHeadline = th.h1.join(' '), autoServices = th.svc.map(x => x[1]).join('\n');
+if (clean(D.headline)) { const w = clean(D.headline).split(/\s+/), n = Math.ceil(w.length / 2); th.h1 = [w.slice(0, n).join(' '), w.slice(n).join(' ')]; }
+if (clean(D.services)) th.svc = D.services.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 9).map((t, i) => T[tKey].svc.find(x => x[1] === t) || [th.svc[i % th.svc.length][0], t, '']);
 
 /* apply theme */
 const root = document.documentElement.style;
@@ -592,13 +670,14 @@ const feeNums = fees.map(feeNum).filter(n => n != null);
 const fromFee = feeNums.length ? '₹' + Math.min(...feeNums).toLocaleString('en-IN') : '';
 const lead = doctors[0];
 const we = single ? { I:'I', my:'my', me:'me' } : { I:'We', my:'our', me:'us' };
-const subLine = (() => {
+const autoIntro = (() => {
   let s = th.sub;
   if (modeKey === 'online') s += ' Consult by video from wherever you are.';
   else if (modeKey === 'offline') s += ' Visit us at ' + clinic + '.';
   else s += ' See us in clinic or on video.';
   return s;
 })();
+const subLine = clean(D.intro) || autoIntro;
 
 function consultsFor(d) {
   const out = [];
@@ -643,11 +722,12 @@ if (isSample) {
   $('pbar-txt').innerHTML = '<b>Preview</b> · ' + (isShared ? '' : 'built from your answers for ') + esc(clinic);
   $('copy-link').hidden = false;
   $('copy-link').onclick = async () => {
-    const url = location.href.split('#')[0] + pageHash('home'), label = $('copy-link').querySelector('span');
+    const url = shareUrl(), label = $('copy-link').querySelector('span');
     try { await navigator.clipboard.writeText(url); label.textContent = 'Copied'; setTimeout(() => { label.textContent = 'Copy link'; }, 2000); }
     catch (e) { prompt('Copy this link', url); }
   };
-  $('pbar-cta').href = wa('Hello MedCortico, I saw the preview for ' + clinic + '. I want to make changes / publish my Online OPD.');
+  $('open-edit').hidden = false;
+  $('pbar-cta').href = wa('Hi MedCortico, I’d like to take my Online OPD live (' + clinic + ').');
 }
 
 /* ---- hero side ---- */
@@ -801,7 +881,7 @@ $('booking').innerHTML = `<section class="blk"><div class="wrap">
 $('resources').innerHTML = `<section class="blk"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Health guides</span><h2 class="h2">Clear answers to<br>common questions.</h2></div><p class="lede" style="margin:0;max-width:400px">Written for ${specs.length ? esc(specs.join(', ')) : 'patients'}, in plain language, by ${esc(single ? lead.name : 'our doctors')}.</p></div>
   <div class="blogs">${blogs.map(blogCard).join('')}</div>
-  <div class="band" style="margin-top:34px"><span class="eyebrow">Keep sharing</span><h2 class="h2" style="color:#fff">Have a topic patients keep asking about?</h2><p>We turn your expertise into a clean, readable guide for your site.</p><a class="btn" target="_blank" rel="noopener" href="${wa('Hello MedCortico, I want to add a blog to my Online OPD (' + clinic + ').')}">Add a guide <i class="fa-solid fa-pen-nib"></i></a></div>
+  <div class="band" style="margin-top:34px"><span class="eyebrow">Keep sharing</span><h2 class="h2" style="color:#fff">Have a topic patients keep asking about?</h2><p>We turn your expertise into a clean, readable guide for your site.</p><a class="btn" target="_blank" rel="noopener" href="${wa('Hi MedCortico, I’d like to add a health guide to my Online OPD (' + clinic + ').')}">Add a guide <i class="fa-solid fa-pen-nib"></i></a></div>
 </div></section>`;
 
 /* ---- about ---- */
@@ -813,10 +893,10 @@ $('about').innerHTML = `<section class="blk"><div class="wrap">
     <div class="ph" style="width:92%"></div><div class="ph" style="width:78%"></div><div class="ph" style="width:85%"></div>
     <p style="color:var(--muted);font-size:.88rem;font-style:italic">Your story, training and approach go here. Send it over and we’ll write it up.</p>
     ${extra ? `<div class="note"><b>From the clinic:</b> ${esc(extra)}</div>` : ''}
-    <a class="btn" style="margin-top:18px" target="_blank" rel="noopener" href="${wa('Hello MedCortico, I want to add my details and photo to my Online OPD (' + clinic + ').')}">Add your details <i class="fa-solid fa-arrow-right"></i></a></div></div>`
+    <a class="btn" style="margin-top:18px" target="_blank" rel="noopener" href="${wa('Hi MedCortico, I’d like to add my details and photo to my Online OPD (' + clinic + ').')}">Add your details <i class="fa-solid fa-arrow-right"></i></a></div></div>`
   : `<div class="team" style="margin-top:30px">${doctors.map(docCard).join('')}</div>
     <div class="card" style="margin-top:18px"><p style="margin-top:0">${esc(clinic)} brings ${doctors.length} doctors together${specs.length > 1 ? ' across ' + esc(specs.join(', ')) : ''}. Each profile will carry the doctor’s photo, qualifications and the conditions they see.</p>${extra ? `<div class="note"><b>From the clinic:</b> ${esc(extra)}</div>` : ''}
-    <a class="btn" style="margin-top:14px" target="_blank" rel="noopener" href="${wa('Hello MedCortico, I want to add doctor profiles to my Online OPD (' + clinic + ').')}">Add doctor profiles <i class="fa-solid fa-arrow-right"></i></a></div>`}
+    <a class="btn" style="margin-top:14px" target="_blank" rel="noopener" href="${wa('Hi MedCortico, I’d like to add doctor profiles to my Online OPD (' + clinic + ').')}">Add doctor profiles <i class="fa-solid fa-arrow-right"></i></a></div>`}
   <div class="find" style="margin-top:18px"><div class="card"><span class="eyebrow">Timings</span><table class="ttable">${timeRows}</table></div><div class="card"><span class="eyebrow">Contact</span>${contactList}</div></div>
 </div></section>`;
 
@@ -833,7 +913,7 @@ function renderBlog(i) {
     <div class="ph" style="width:90%"></div><div class="ph" style="width:84%"></div><div class="ph" style="width:70%"></div>
     <div class="nmc"><b>How to use this guide on Instagram:</b> at the end of your reel, instead of <span class="strike">“Book my consultation”</span>, say <b style="color:#16937c">“Comment ‘${esc(b.title.split(' ').slice(0,2).join(' ').replace(/[^\w ]/g,'').toUpperCase())}’ and I’ll send you the full guide.”</b> Then reply with this link. The guide carries your clinic information quietly at the bottom.</div>
     <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="av">${esc(initials(b.by))}</span><div style="flex:1;min-width:200px"><b style="font-family:var(--display);font-size:1.15rem">${esc(b.by)}</b><div style="color:var(--muted);font-size:.9rem">${esc(b.spec)} · ${esc(clinic)}${allConsults[0] && allConsults[0].sched ? ' · ' + esc(allConsults[0].sched) : ''}</div></div><a class="btn soft sm" href="#booking" data-go="booking">Appointment information</a></div>
-    <a class="btn" style="margin-top:20px" target="_blank" rel="noopener" href="${wa('Hello MedCortico, I want to add this guide to my Online OPD: ' + b.title)}">Write this guide with us <i class="fa-solid fa-arrow-right"></i></a>
+    <a class="btn" style="margin-top:20px" target="_blank" rel="noopener" href="${wa('Hi MedCortico, I’d like to add this guide to my Online OPD: ' + b.title)}">Write this guide with us <i class="fa-solid fa-arrow-right"></i></a>
   </div></div></section>`;
 }
 renderBlog(0);
@@ -915,7 +995,7 @@ $('submit').onclick = () => {
   $('book-main').innerHTML = `<div class="done"><div class="tick"><i class="fa-solid fa-check"></i></div><h2 class="h2" style="font-size:2rem">Request sent</h2>
     <p class="lede" style="margin:12px auto">${esc(clinic)} will confirm your ${c.kind === 'online' ? 'video consultation' : 'clinic visit'} with ${esc(c.d.name)} on <b>${esc(dayLabel(st.day))}, ${hm(st.slot)}</b>. ${c.kind === 'online' ? 'The video link comes on WhatsApp.' : 'You’ll get a reminder on WhatsApp before your visit.'}</p>
     <p style="color:var(--muted);font-size:.85rem">(This is a preview. No request was actually sent.)</p>
-    <a class="btn" style="margin-top:10px" href="${isSample ? 'build-online-opd.html' : wa('Hello MedCortico, I tried the booking flow on my preview (' + clinic + '). I want to make changes / publish.')}" ${isSample ? '' : 'target="_blank" rel="noopener"'}>${isSample ? 'Build my own Online OPD' : 'Publish this booking page'} <i class="fa-solid fa-arrow-right"></i></a></div>`;
+    <a class="btn" style="margin-top:10px" href="${isSample ? 'build-online-opd.html' : wa('Hi MedCortico, I tried the booking flow on my Online OPD (' + clinic + ') and I’d like real bookings on it. What are the next steps?')}" ${isSample ? '' : 'target="_blank" rel="noopener"'}>${isSample ? 'Build my own Online OPD' : 'Publish this booking page'} <i class="fa-solid fa-arrow-right"></i></a></div>`;
 };
 summary();
 if (modes.length === 1) pickMode(modes[0]);
@@ -939,7 +1019,6 @@ document.addEventListener('click', (e) => {
     e.preventDefault(); go(a.dataset.go);
     if (a.dataset.pre) { const [k, i] = a.dataset.pre.split('|'); pickMode(k); if (docsFor(k).length > 1) pickDoc(+i); }
   }
-  if (e.target.closest('[data-close]')) $('drawer').classList.remove('on');
 });
 addEventListener('popstate', () => {
   const h = readHash();
@@ -951,37 +1030,18 @@ go(readHash().page || 'home', false);
 if (linkData) history.replaceState(null, '', pageHash(document.querySelector('.page.on').id));
 
 /* =====================================================================
-   8. "WHAT'S PERSONALISED" DRAWER
-   ===================================================================== */
-const firstSched = allConsults.find(c => c.sched);
-const pitems = [
-  ['fa-palette', th.label + ' look', `Colours, fonts and shapes picked for ${specs[0] ? esc(specs[0]) : 'general practice'}.<div class="swatches"><span style="background:${th.p}"></span><span style="background:${th.p2}"></span><span style="background:${th.ink}"></span><span style="background:${th.bg}"></span></div>`],
-  ['fa-table-columns', single ? 'Single-doctor layout' : 'Team layout', single ? `Built around ${esc(lead.name)}: a personal profile, “I” voice and one booking path.` : `${doctors.length} doctor profiles, a team section and a choose-your-doctor step in booking.`],
-  ['fa-calendar-check', modeLine, modeKey === 'online' ? 'Only video booking, plus a “how online consults work” section.' : modeKey === 'offline' ? 'Only clinic-visit booking, with timings and directions up front.' : 'Patients choose video or clinic visit when they book.'],
-  firstSched && ['fa-clock', 'Slots from your timings', `“${esc(firstSched.sched)}” became bookable days (${esc(describeDays(parseDays(firstSched.sched)))}) and time slots.`],
-  fees.length && ['fa-indian-rupee-sign', 'Your fees', 'Shown upfront on every consultation card and in the booking summary.'],
-  ['fa-list-check', 'Speciality content', `Services and ${blogs.length} health-guide topics written for ${specs.length ? esc(specs.join(', ')) : 'your practice'}.`],
-  igHandle && ['fa-instagram', '@' + esc(igHandle), social === 'Yes' ? 'Reel-to-guide section added, since you post regularly.' : 'Instagram linked in the header and on the home page.'],
-  googleLink && ['fa-location-dot', 'Google listing', 'Linked from the contact cards.'],
-  phone && ['fa-phone', 'Call & WhatsApp', 'Buttons added to the header and contact cards.'],
-  langs.length && ['fa-language', langs.join(', '), 'Picked up from your extra notes and shown as languages spoken.'],
-  extra && !langs.length && ['fa-note-sticky', 'Your notes', 'Shown as a note from the clinic.']
-].filter(Boolean);
-$('pitems').innerHTML = pitems.map(([i, b, s]) => `<div class="pitem"><i class="fa-${i === 'fa-instagram' ? 'brands' : 'solid'} ${i}"></i><div><b>${b}</b><small>${s}</small></div></div>`).join('') +
-  `<a class="btn" style="width:100%;justify-content:center;margin-top:18px;font-family:'DM Sans',sans-serif;text-transform:none;letter-spacing:0" href="${isSample ? 'build-online-opd.html' : wa('Hello MedCortico, I want to make changes to my Online OPD preview (' + clinic + ').')}" ${isSample ? '' : 'target="_blank" rel="noopener"'}>${isSample ? 'Fill the form' : 'Ask for changes'} <i class="fa-solid fa-arrow-right"></i></a>`;
-$('open-drawer').onclick = () => $('drawer').classList.add('on');
-
-/* =====================================================================
    9. NMC TOUR (once per session)
    ===================================================================== */
 const steps = [
-  { i:'fa-wand-magic-sparkles', t:'This is your Online OPD, ' + (single ? lead.name.replace(/^Dr\.\s*/, 'Dr. ') : clinic), p:'Built from your answers. Tap “What’s personalised” at the top any time to see what came from where.', b:'Show me how it works' },
+  { i:'fa-wand-magic-sparkles', t:'This is your Online OPD, ' + (single ? lead.name.replace(/^Dr\.\s*/, 'Dr. ') : clinic), p:'Built from your answers. Here’s a quick look at how it works.', b:'Show me how it works' },
   { i:'fa-calendar-check', t:'Start with booking', p:'Patients see your fees and timings, pick a slot, and send a request. Let’s open it.', b:'Open booking', tap:'#hero-book', go:'booking' },
   { i:'fa-file-contract', t:'The consent box', p:'Before booking, the patient confirms they came on their own and were not solicited online. It keeps the flow administrative and NMC-conscious.', b:'Next', flash:true },
   { i:'fa-book-medical', t:'How patients find you', p:'Instead of saying “book now” on social media, you share a health guide. The guide educates, and your clinic details sit quietly at the end.', b:'Show the guides', go:'resources' },
-  { i:'fa-circle-check', t:'That’s the system', p:'Educate, build trust, and let patients choose to book. Want changes, your photo, or to go live?', b:'Explore my OPD', end:true }
+  isSample
+    ? { i:'fa-circle-check', t:'That’s the system', p:'Educate, build trust, and let patients choose to book. Fill the form to see your own.', b:'Explore', end:true }
+    : { i:'fa-pen', t:'Now make it yours', p:'Change the look, fees, timings or any text. When you’re done, host it for free.', b:'Open editor', end:true }
 ];
-let ts = 0, tapped = null;
+let ts = 0, tapped = null, startEditing = null;
 function tour(n) {
   ts = n; const s = steps[n];
   if (tapped) { tapped.classList.remove('tap'); tapped = null; }
@@ -993,8 +1053,141 @@ function tour(n) {
   $('tour').classList.add('on');
 }
 function endTour() { $('tour').classList.remove('on'); if (tapped) tapped.classList.remove('tap'); sessionStorage.setItem('nmcTutorialSeen', '1'); }
-$('t-next').onclick = () => { const s = steps[ts]; if (s.end) { endTour(); $('drawer').classList.add('on'); return; } if (s.go) go(s.go); tour(ts + 1); };
+$('t-next').onclick = () => { const s = steps[ts]; if (s.end) { endTour(); startEditing && startEditing(); return; } if (s.go) go(s.go); tour(ts + 1); };
 $('t-skip').onclick = endTour;
+
+/* =====================================================================
+   10. EDIT + PUBLISH
+   Saving rewrites the answers (and so the link) and reloads. Someone editing a link they were sent
+   gets their own version in the address bar; the original link and their own saved preview stay as they were.
+   ===================================================================== */
+const setBar = () => document.documentElement.style.setProperty('--barh', document.querySelector('.pbar').offsetHeight + 'px');
+setBar(); addEventListener('resize', setBar);
+
+if (!isSample) {
+  const ed = $('ed'), pub = $('pub'), edForm = ed.querySelector('form'), bd = $('ed-bd');
+  const fld = (n, label, v, at = '', hint = '') => `<label class="f">${label}${hint && ` <small>${hint}</small>`}<input name="${n}" value="${esc(v)}" maxlength="80" autocomplete="off" ${at}></label>`;
+  const area = (n, label, v, rows, max, hint = '') => `<label class="f">${label}${hint && ` <small>${hint}</small>`}<textarea name="${n}" rows="${rows}" maxlength="${max}">${esc(v)}</textarea></label>`;
+  const sec = (icon, title, body, at = '') => `<details ${at}><summary><i class="fa-solid ${icon}"></i><span>${esc(title)}</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="in">${body}</div></details>`;
+  const docSec = (d, i) => sec('fa-user-doctor', d.name || 'New doctor',
+    fld('name', 'Name', d.name) + fld('spec', 'Speciality', d.spec, 'list="ed-specs"') +
+    `<div class="two m-on">${fld('onRate', 'Video fee', d.onRate, 'inputmode="numeric" placeholder="800"')}${fld('onSched', 'Video timings', d.onSched, 'placeholder="Mon-Fri, 7-9 PM"')}</div>
+     <div class="two m-off">${fld('offRate', 'Clinic fee', d.offRate, 'inputmode="numeric" placeholder="1000"')}${fld('offSched', 'Clinic timings', d.offSched, 'placeholder="Mon-Sat, 10 AM-1 PM"')}</div>
+     <input type="hidden" name="info" value="${esc(d.info)}"><button class="plain del" type="button" data-del>Remove doctor</button>`, 'data-doc');
+  const blank = { name: '', spec: '', onRate: '', onSched: '', offRate: '', offSched: '', info: '' };
+  const syncDocs = () => { const n = bd.querySelectorAll('[data-doc]').length; ed.classList.toggle('one', n === 1); bd.querySelectorAll('[data-del]').forEach(b => { b.hidden = n === 1; }); $('ed-add').hidden = n >= 5; };
+  let before = '';
+  const state = () => JSON.stringify([...new FormData(edForm)]);
+
+  const openEditor = () => {
+    const v = (k) => clean(D[k]);
+    bd.innerHTML =
+      sec('fa-palette', 'Look', `<div class="looks">${[...order, 'general'].map(k => `<label><input type="radio" name="look" value="${k}" aria-label="${T[k].label} look" ${k === (Object.hasOwn(T, D.look || '') ? D.look : tKey) ? 'checked' : ''}><span style="--a:${T[k].p};--b:${T[k].p2};background:${T[k].bg};color:${T[k].p};font-family:${T[k].display.replace(/"/g, "'")}">Aa</span></label>`).join('')}</div>`, 'open') +
+      sec('fa-house-chimney-medical', 'Clinic', fld('practiceName', 'Clinic name', clinic, 'required') +
+        fld('contactPhone', 'Phone', phone, 'type="tel" pattern="[0-9+ \\(\\)\\-]{10,20}" title="10 digits, or with country code"') +
+        fld('instagram', 'Instagram', igHandle && '@' + igHandle, 'autocapitalize="none" placeholder="@yourhandle"') + fld('googleProfile', 'Google listing', google, 'maxlength="300"', 'Name or link') +
+        area('extraInfo', 'Note from the clinic', extra, 3, 400, 'Languages, parking, anything useful')) +
+      sec('fa-calendar-check', 'Appointments', `<div class="modes">${[['both', 'Both'], ['online', 'Video'], ['offline', 'Clinic']].map(([k, l]) => `<label><input type="radio" name="mode" value="${k}" ${k === modeKey ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`) +
+      `<div id="ed-docs">${doctors.map((d, i) => docSec({ name: clean(D['doctorName' + d.i]) || (d.i === 1 ? clean(D.contactName) : ''), spec: d.spec, onRate: v('onlineRate' + d.i), onSched: d.online.sched, offRate: v('offlineRate' + d.i), offSched: d.offline.sched, info: d.info }, i)).join('')}</div>
+       <div style="padding:14px 0"><button class="plain" type="button" id="ed-add">+ Add a doctor</button></div>` +
+      sec('fa-heading', 'Headline & services', area('headline', 'Headline', th.h1.join(' ').trim(), 2, 70) + area('intro', 'Intro', subLine, 4, 240) + area('services', 'What you help with', th.svc.map(x => x[1]).join('\n'), 6, 360, 'One per line, up to 9')) +
+      `<datalist id="ed-specs">${['Cardiologist', 'Dentist', 'Dermatologist', 'Dietitian & Nutritionist', 'Endocrinologist', 'ENT Specialist', 'Gastroenterologist', 'General Physician', 'Gynaecologist', 'Homeopathic Physician', 'Ayurvedic Physician', 'Ophthalmologist', 'Orthopaedic Surgeon', 'Paediatrician', 'Physiotherapist', 'Psychiatrist', 'Psychologist', 'Urologist'].map(x => `<option value="${x}">`).join('')}</datalist>`;
+    ed.dataset.mode = modeKey; syncDocs();
+    ['tour', 'done'].forEach(x => $(x).classList.remove('on'));
+    ed.showModal(); bd.scrollTop = 0; before = state();
+  };
+  const slugify = (t) => t.normalize('NFKD').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 40);
+  const mySlug = slugify(single ? lead.name : clinic).replace(/-$/, '') || 'your-clinic';
+  const liveMsg = (where) => 'Hi MedCortico, my Online OPD is ready and I’d like to take it live.\n\n' + (clinic !== lead.name ? '*Clinic:* ' + clinic + '\n' : '') +
+    '*' + (single ? 'Doctor' : 'Doctors') + ':* ' + doctors.map(d => d.name + (d.spec ? ' (' + d.spec + ')' : '')).join(', ') + '\n*Host it at:* ' + where + '\n\nWhat do you need from me to get started?';
+  /* after saving, or after the tour's visit to the editor: offer hosting */
+  let fromTour = false;
+  const showDone = (title) => {
+    $('done-t').textContent = title;
+    $('done-slug').textContent = 'medcortico.com/' + mySlug;
+    $('done-wa').href = wa(liveMsg('medcortico.com/' + mySlug + ' (free)'));
+    $('done').classList.add('on');
+  };
+  const hideDone = () => $('done').classList.remove('on');
+  startEditing = () => { go('home'); openEditor(); fromTour = true; };
+  $('done-edit').onclick = () => openEditor();
+  $('done-x').onclick = hideDone;
+  $('done-own').onclick = (e) => { pub.querySelector('[value=domain]').checked = true; openPublish(e); };
+  $('done-wa').addEventListener('click', hideDone);
+  const closeEditor = () => {
+    if (state() !== before && !confirm('Discard your changes?')) return;
+    ed.close();
+    if (fromTour) { fromTour = false; showDone('Happy with it as it is?'); }
+  };
+
+  $('open-edit').onclick = () => openEditor();
+  ed.addEventListener('cancel', (e) => { e.preventDefault(); closeEditor(); });
+  ed.querySelector('[data-x]').onclick = closeEditor;
+  bd.addEventListener('click', (e) => {
+    if (e.target.closest('#ed-add')) { $('ed-docs').insertAdjacentHTML('beforeend', docSec(blank)); const d = $('ed-docs').lastElementChild; d.open = true; syncDocs(); d.querySelector('input').focus(); }
+    const del = e.target.closest('[data-del]');
+    if (del) { const d = del.closest('[data-doc]'); if (confirm('Remove ' + (d.querySelector('[name=name]').value || 'this doctor') + '?')) { d.remove(); syncDocs(); } }
+  });
+  bd.addEventListener('input', (e) => {
+    if (e.target.name === 'mode') ed.dataset.mode = e.target.value;
+    if (e.target.name === 'name') e.target.closest('[data-doc]').querySelector('summary span').textContent = e.target.value || 'New doctor';
+  });
+
+  edForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = edForm.querySelector(':invalid');
+    if (bad) { bad.closest('details').open = true; bad.reportValidity(); return; }
+    const g = (n) => edForm.elements[n].value.trim(), o = { ...raw }, m = g('mode');
+    ['practiceName', 'instagram', 'googleProfile', 'extraInfo'].forEach(k => { o[k] = g(k); });
+    o.contactPhone = g('contactPhone').replace(/\D/g, '');
+    o.appointmentType = { both: 'Both', online: 'Teleconsultation', offline: 'Offline visits' }[m];
+    /* keep text automatic unless it was really changed, so it still follows the speciality */
+    const own = (n, shown, auto) => { const t = g(n).replace(/\r/g, ''); return t === shown ? (D[n] || '') : t === auto ? '' : t; };
+    o.headline = own('headline', th.h1.join(' ').trim(), autoHeadline);
+    o.intro = own('intro', subLine, autoIntro);
+    o.services = own('services', th.svc.map(x => x[1]).join('\n'), autoServices);
+    const look = g('look'); if (look !== (D.look || tKey)) o.look = look;
+    let list = [...bd.querySelectorAll('[data-doc]')].map(d => Object.fromEntries([...d.querySelectorAll('input')].map(x => [x.name, x.value.trim()])));
+    list = list.filter((d, i) => i === 0 || d.name || d.spec);
+    for (let i = 1; i <= 5; i++) {
+      const d = list[i - 1] || blank;
+      o['doctorName' + i] = d.name; o['specialization' + i] = d.spec; o['consultationInfo' + i] = d.info;
+      o['onlineRate' + i] = m === 'offline' ? '' : d.onRate; o['onlineSchedule' + i] = m === 'offline' ? '' : d.onSched;
+      o['offlineRate' + i] = m === 'online' ? '' : d.offRate; o['offlineSchedule' + i] = m === 'online' ? '' : d.offSched;
+    }
+    if (!o.doctorName1) o.contactName = '';
+    o.doctorCount = String(list.length); o.specialties = list.map(d => d.spec).filter(Boolean);
+    if (!isShared) try { localStorage.setItem('medcortico-opd-preview', JSON.stringify(o)); } catch (err) {}
+    sessionStorage.setItem('opdSaved', '1'); sessionStorage.setItem('nmcTutorialSeen', '1');
+    history.replaceState(null, '', '#' + packLink(o) + '.' + (readHash().page || 'home'));
+    location.reload();
+  });
+
+  if (sessionStorage.getItem('opdSaved')) {
+    sessionStorage.removeItem('opdSaved');
+    showDone('Changes saved on this device');
+  }
+
+  $('pub-slug').value = mySlug;
+  const pubMsg = () => {
+    const free = pub.querySelector('[name=plan]:checked').value === 'free', slug = $('pub-slug').value.replace(/-$/, '') || mySlug, dom = $('pub-dom').value.trim();
+    $('pub-eg').textContent = 'medcortico.com/' + slug;
+    $('pub-go').querySelector('span').textContent = free ? 'Claim my free link' : 'Get my own domain';
+    $('pub-go').href = wa(liveMsg(free ? 'medcortico.com/' + slug + ' (free)' : 'my own domain' + (dom ? ', ' + dom : '') + ' (plans from ₹299/month)'));
+  };
+  const openPublish = (e) => { e.preventDefault(); pubMsg(); $('tour').classList.remove('on'); hideDone(); pub.showModal(); };
+  $('pub-slug').addEventListener('input', (e) => { const v = slugify(e.target.value); if (v !== e.target.value) e.target.value = v; });
+  pub.querySelector('.plans').addEventListener('input', pubMsg);
+  pub.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); $('pub-go').click(); });
+  pub.querySelector('[data-x]').onclick = () => pub.close();
+  $('pbar-cta').onclick = openPublish;
+  if (!isShared) {
+    $('home').insertAdjacentHTML('beforeend', `<section class="blk" style="padding-top:0"><div class="wrap"><div class="card" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h3 style="font-size:1.6rem;margin-bottom:6px">Claim your free link</h3><span style="color:var(--muted);overflow-wrap:anywhere">medcortico.com/<b style="color:var(--ink)">${mySlug}</b></span></div><button class="btn" type="button" id="home-pub"><i class="fa-solid fa-globe"></i> Claim it free</button></div></div></section>`);
+    $('home-pub').onclick = openPublish;
+  }
+  [ed, pub].forEach(d => d.addEventListener('click', (e) => { if (e.target === d) d === ed ? closeEditor() : d.close(); }));
+}
+
 if (!isShared && !sessionStorage.getItem('nmcTutorialSeen')) setTimeout(() => tour(0), 1400);
 })();
 </script>
