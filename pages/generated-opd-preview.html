@@ -33,6 +33,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:var(--hw);letter-spacing:var(
 .pbar .dot{width:8px;height:8px;border-radius:50%;background:#39d98a;box-shadow:0 0 0 4px #39d98a33;flex:none}
 .pbar .sp{flex:1}
 .pbar button,.pbar a.pb{border:1px solid #ffffff2b;background:#ffffff12;color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;display:inline-flex;gap:7px;align-items:center}
+.pbar button[hidden]{display:none}
 .pbar a.pb.go{background:#25d366;border-color:#25d366;color:#06301a}
 
 /* ---------- Site nav ---------- */
@@ -309,7 +310,8 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
   .ico{display:none}
   .nav .wrap>.btn{display:none}
   .fields{grid-template-columns:1fr}
-  .pbar .hide-m{display:none}
+  .pbar .hide-m,.pbar .sp{display:none}
+  .pbar #pbar-txt{flex:1 0 calc(100% - 90px);width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 </style>
 </head>
@@ -320,6 +322,7 @@ body[data-motif=pulse] .motif span:nth-child(2){width:480px;height:480px;backgro
   <span id="pbar-txt"><b>Preview</b> · built from your answers</span>
   <span class="sp"></span>
   <button type="button" id="open-drawer"><i class="fa-solid fa-wand-magic-sparkles"></i> <span class="hide-m">What’s personalised</span></button>
+  <button type="button" id="copy-link" hidden><i class="fa-solid fa-link"></i> <span aria-live="polite">Copy link</span></button>
   <a class="pb go" id="pbar-cta" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>Make changes / publish</span></a>
 </div></div>
 
@@ -370,10 +373,33 @@ const SAMPLE = {
   onlineRate1: '600', onlineSchedule1: 'Mon–Fri, 7–9 PM', offlineRate1: '900', offlineSchedule1: 'Mon–Sat, 10 AM–1 PM',
   extraInfo: 'Speaks English, Hindi and Marathi.'
 };
+/* Share link: the answers travel in the hash as #<data>.<page>, so a copied link rebuilds the same preview anywhere.
+   <data> is a list of values in LINK_KEYS order. Only ever add keys at the END, or links already sent will break.
+   Email is left out on purpose: anyone holding the link can read what is in it. */
+const LINK_KEYS = ['practiceName', 'contactName', 'contactPhone', 'socialContent', 'instagram', 'googleProfile', 'appointmentType', 'doctorCount', 'extraInfo',
+  ...[1, 2, 3, 4, 5].flatMap(i => ['doctorName', 'specialization', 'onlineRate', 'onlineSchedule', 'offlineRate', 'offlineSchedule', 'consultationInfo'].map(k => k + i))];
+const packLink = (o) => {
+  const v = LINK_KEYS.map(k => String(o[k] ?? '').trim());
+  while (v.length && !v[v.length - 1]) v.pop();
+  return btoa(Array.from(new TextEncoder().encode(JSON.stringify(v)), b => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const unpackLink = (t) => {
+  try {
+    const v = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+    return Array.isArray(v) ? Object.fromEntries(LINK_KEYS.map((k, i) => [k, String(v[i] ?? '')])) : null;
+  } catch (e) { return null; }
+};
+const readHash = () => { const h = location.hash.slice(1), i = h.lastIndexOf('.'); return i < 0 ? { page: h, data: '' } : { page: h.slice(i + 1), data: h.slice(0, i) }; };
+
 let raw = {};
 try { raw = JSON.parse(localStorage.getItem('medcortico-opd-preview') || '{}') || {}; } catch (e) {}
+const linked = readHash().data ? unpackLink(readHash().data) : null;
+const isShared = !!linked && packLink(linked) !== packLink(raw);   // opened by someone other than the doctor who made it
+if (isShared) raw = linked;
 const isSample = !raw.practiceName && !raw.doctorName1 && !raw.contactName;
 const D = isSample ? SAMPLE : raw;
+const linkData = isSample ? '' : packLink(raw);
+const pageHash = (page) => '#' + (linkData ? linkData + '.' : '') + page;
 
 const clinic = clean(D.practiceName) || clean(D.contactName) || 'Your Clinic';
 const phone = String(D.contactPhone || '').replace(/\D/g, '');
@@ -614,7 +640,13 @@ if (isSample) {
   $('pbar-cta').href = 'build-online-opd.html'; $('pbar-cta').removeAttribute('target');
   $('pbar-cta').innerHTML = '<i class="fa-solid fa-pen"></i> <span>Build mine</span>';
 } else {
-  $('pbar-txt').innerHTML = '<b>Preview</b> · built from your answers for ' + esc(clinic);
+  $('pbar-txt').innerHTML = '<b>Preview</b> · ' + (isShared ? '' : 'built from your answers for ') + esc(clinic);
+  $('copy-link').hidden = false;
+  $('copy-link').onclick = async () => {
+    const url = location.href.split('#')[0] + pageHash('home'), label = $('copy-link').querySelector('span');
+    try { await navigator.clipboard.writeText(url); label.textContent = 'Copied'; setTimeout(() => { label.textContent = 'Copy link'; }, 2000); }
+    catch (e) { prompt('Copy this link', url); }
+  };
   $('pbar-cta').href = wa('Hello MedCortico, I saw the preview for ' + clinic + '. I want to make changes / publish my Online OPD.');
 }
 
@@ -896,7 +928,7 @@ function go(page, push = true) {
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === page));
   document.querySelectorAll('#links a').forEach(a => a.classList.toggle('on', a.dataset.go === page));
   $('nav').classList.remove('open');
-  if (push && location.hash.slice(1) !== page) history.pushState(null, '', '#' + page);
+  if (push && readHash().page !== page) history.pushState(null, '', pageHash(page));
   scrollTo({ top: 0, behavior: 'smooth' });
 }
 document.addEventListener('click', (e) => {
@@ -909,9 +941,14 @@ document.addEventListener('click', (e) => {
   }
   if (e.target.closest('[data-close]')) $('drawer').classList.remove('on');
 });
-addEventListener('popstate', () => go(location.hash.slice(1) || 'home', false));
+addEventListener('popstate', () => {
+  const h = readHash();
+  if (h.data && h.data !== linkData) return location.reload();   // a different clinic's link pasted into this tab
+  go(h.page || 'home', false);
+});
 $('menu-t').onclick = () => $('nav').classList.toggle('open');
-go(location.hash.slice(1) || 'home', false);
+go(readHash().page || 'home', false);
+if (linkData) history.replaceState(null, '', pageHash(document.querySelector('.page.on').id));
 
 /* =====================================================================
    8. "WHAT'S PERSONALISED" DRAWER
@@ -958,7 +995,7 @@ function tour(n) {
 function endTour() { $('tour').classList.remove('on'); if (tapped) tapped.classList.remove('tap'); sessionStorage.setItem('nmcTutorialSeen', '1'); }
 $('t-next').onclick = () => { const s = steps[ts]; if (s.end) { endTour(); $('drawer').classList.add('on'); return; } if (s.go) go(s.go); tour(ts + 1); };
 $('t-skip').onclick = endTour;
-if (!sessionStorage.getItem('nmcTutorialSeen')) setTimeout(() => tour(0), 1400);
+if (!isShared && !sessionStorage.getItem('nmcTutorialSeen')) setTimeout(() => tour(0), 1400);
 })();
 </script>
 </body>
