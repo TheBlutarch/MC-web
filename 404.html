@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MedCortico</title>
+<link rel="icon" href="/favicon/favicon.ico">
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f5f8ff;color:#12263a;font:500 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+main{padding:24px;max-width:420px}
+h1{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0 0 20px;color:#5d6d80}
+a,button{display:inline-block;border:0;border-radius:14px;background:#1f5fd0;color:#fff;font:700 1rem/1.2 inherit;font-family:inherit;padding:15px 22px;text-decoration:none;cursor:pointer}
+.spin{width:38px;height:38px;margin:0 auto;border-radius:50%;border:4px solid #d6e2f8;border-top-color:#1f5fd0;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main id="m"><div class="spin" role="status" aria-label="Opening page"></div></main>
+<script>
+/* GitHub Pages serves this file for any address that is not a real file. Doctors' free pages live here:
+   medcortico.com/<name> → look the name up → show the OPD template with that doctor's answers. */
+(async () => {
+  const say = (title, text, button) => { document.getElementById('m').innerHTML = '<h1>' + title + '</h1><p>' + text + '</p>' + button; };
+  const notFound = () => say('Page not found', 'This page doesn’t exist, or it has been taken down.', '<a href="/">Go to MedCortico</a>');
+  const slug = location.pathname.replace(/^\/|\/$/g, '').toLowerCase();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length < 3 || slug.length > 40) return notFound();
+  try {
+    const [res, tpl] = await Promise.all([
+      fetch('https://kfotoccvtqxltfiyerzs.supabase.co/rest/v1/rpc/opd_page', { method: 'POST', signal: AbortSignal.timeout(25000),
+        headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_SNMbqKkXWNNVEzNdqzxyOg_eVH99APT' }, body: JSON.stringify({ p_slug: slug }) }),
+      fetch('/pages/generated-opd-preview.html')
+    ]);
+    if (!res.ok || !tpl.ok) throw new Error('load');
+    const page = await res.json();
+    if (!page) return notFound();
+    const data = JSON.stringify({ slug, design: page.design, verified: page.verified }).replace(/</g, '\\u003c');
+    const html = (await tpl.text()).replace('<head>', () => '<head><script>window.__OPD=' + data + '<\/script>');
+    document.open(); document.write(html); document.close();
+  } catch (e) {
+    say('Couldn’t open this page', 'Check your connection and try again.', '<button type="button" onclick="location.reload()">Try again</button>');
+  }
+})();
+</script>
+</body>
+</html>
